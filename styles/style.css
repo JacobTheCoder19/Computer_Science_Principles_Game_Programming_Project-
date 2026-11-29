@@ -110,6 +110,11 @@ h1 {
     height: 4.7em;
     background: #4a2612;
 }
+.ticket-art > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 .ticket-lock {
     position: absolute;
     inset: 0;

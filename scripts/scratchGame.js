@@ -1,4 +1,6 @@
 const moneyBox = document.getElementById("money");
+const saloonShotsTicket = document.getElementById("saloon-shots-ticket");
+const saloonShotsLock = document.getElementById("saloon-shots-lock");
 // Array to keep track of the number of each symbol
 // [cactus, hat, horseshoe, money bag, nugget, star]
 const numOfSymbols = [0, 0, 0, 0, 0, 0]; 
@@ -11,6 +13,13 @@ let locked = false;
 
 function showMoney() {
     moneyBox.textContent = "$" + player.money;
+
+    if (player.money >= 25) {
+        saloonShotsTicket.classList.remove("locked-ticket");
+        saloonShotsTicket.classList.add("shop-item");
+        saloonShotsTicket.setAttribute("aria-disabled", "false");
+        saloonShotsLock.style.display = "none";
+    }
 }
 
 function buyTicket(price) {
