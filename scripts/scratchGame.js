@@ -5,6 +5,9 @@ const numOfSymbols = [0, 0, 0, 0, 0, 0];
 const symbolNames = ["Cactuses", "Hats", "Horseshoes", "Money Bags", "Nuggets", "Stars"];
 let boxesScratched = 0;
 let moneyWon = 0;
+let moneyLost = 0;
+let stakes = 0;
+let locked = false;
 
 function showMoney() {
     moneyBox.textContent = "$" + player.money;
@@ -17,13 +20,20 @@ showMoney();
 const ticket = document.querySelector(".shop-item");
 ticket.addEventListener("click", function () {
     console.log("You clicked the ticket!");
-    loadTicket();
-    player.money -= 5;
-    savePlayer();
-    showMoney();
     const title = document.getElementById("title");
-    title.textContent = "Wild Rambling Gambling West - Scratch Offs";
-    title.style.color = "White";
+    if (locked === true) {
+        title.textContent = "Finish Scratching Current Ticket Before Buying A New One!";
+        title.style.color = "Blue";
+    } else {
+        loadTicket();
+        player.money -= 5;
+        savePlayer();
+        showMoney();
+        const title = document.getElementById("title");
+        title.textContent = "Wild Rambling Gambling West - Scratch Offs";
+        title.style.color = "White";
+        updateRiskDisplay("What You Could Loose...");
+    }
 });
 
 
@@ -31,8 +41,20 @@ ticket.addEventListener("click", function () {
 const hint = document.getElementById("table-hint");
 const ticketImage = document.getElementById("ticket-image");
 const table = document.getElementById("table");
+const riskAmountBox = document.getElementById("risk-amount");
+const riskStatusBox = document.getElementById("risk-status");
+const baseLossAmount = 10;
+
+function updateRiskDisplay(status) {
+    riskAmountBox.textContent = "$" + (baseLossAmount + stakes);
+    riskStatusBox.textContent = status;
+}
+
+updateRiskDisplay("What You Could Loose...");
+
 function loadTicket() {
-    
+    // Enables Lock so other tickects can't be bought until this one is scratched off
+    locked = true;
     // Hides the hint and shows the ticket image
     hint.style.display = "none";
     ticketImage.style.display = "block";
@@ -269,6 +291,7 @@ function generateSymbol(box) {
 
 // Function that checks if all boxes have been scratched. If all have been scratched it checks if the user won.
 function checkForWin(){
+    let deleteTicketDelay = 2500;
     if (boxesScratched === 9) {
         let check3 = numOfSymbols.indexOf(3)
         let check4 = numOfSymbols.indexOf(4)
@@ -279,10 +302,10 @@ function checkForWin(){
         let check9 = numOfSymbols.indexOf(9)
 
         if (check9 != -1){
-            // Wait 3 seconds before deleting ticket
+            // Wait 2 seconds before deleting ticket
             setTimeout(function () {
                 deleteTicket();
-            }, 3000);
+            }, deleteTicketDelay);
 
             // Add wins to players account
             player.money += 100;
@@ -290,18 +313,24 @@ function checkForWin(){
             // Displays whether they won or lost
             displayWOrL(1);
 
+            // Possible increases the stakes for when they loose...
+            increaseRisk();
+
             // Save the data locally and show updated balance
             savePlayer();
             showMoney();
         } else if (check8 != -1) {
-            // Wait 3 seconds before deleting ticket
+            // Wait 2 seconds before deleting ticket
             setTimeout(function () {
                 deleteTicket();
-            }, 3000);
+            }, deleteTicketDelay);
 
             // Add wins to players account
             player.money += 65;
             moneyWon = 65;
+
+            // Possible increases the stakes for when they loose...
+            increaseRisk();
 
             // Displays whether they won or lost
             displayWOrL(1);
@@ -310,14 +339,17 @@ function checkForWin(){
             savePlayer();
             showMoney();
         } else if (check7 != -1) {
-            // Wait 3 seconds before deleting ticket
+            // Wait 2 seconds before deleting ticket
             setTimeout(function () {
                 deleteTicket();
-            }, 3000);
+            }, deleteTicketDelay);
 
             // Add wins to players account
             player.money += 55;
             moneyWon = 55;
+
+            // Possible increases the stakes for when they loose...
+            increaseRisk();
 
             // Displays whether they won or lost
             displayWOrL(1);
@@ -326,14 +358,17 @@ function checkForWin(){
             savePlayer();
             showMoney();
         } else if (check6 != -1) {
-            // Wait 3 seconds before deleting ticket
+            // Wait 2 seconds before deleting ticket
             setTimeout(function () {
                 deleteTicket();
-            }, 3000);
+            }, deleteTicketDelay);
 
             // Add wins to players account
             player.money += 45;
             moneyWon = 45;
+
+            // Possible increases the stakes for when they loose...
+            increaseRisk();
 
             // Displays whether they won or lost
             displayWOrL(1);
@@ -342,14 +377,17 @@ function checkForWin(){
             savePlayer();
             showMoney();
         } else if (check5 != -1) {
-            // Wait 3 seconds before deleting ticket
+            // Wait 2 seconds before deleting ticket
             setTimeout(function () {
                 deleteTicket();
-            }, 3000);
+            }, deleteTicketDelay);
 
             // Add wins to players account
             player.money += 25;
             moneyWon = 25;
+
+            // Possible increases the stakes for when they loose...
+            increaseRisk();
 
             // Displays whether they won or lost
             displayWOrL(1);
@@ -358,14 +396,17 @@ function checkForWin(){
             savePlayer();
             showMoney();
         } else if (check4 != -1) {
-            // Wait 3 seconds before deleting ticket
+            // Wait 2 seconds before deleting ticket
             setTimeout(function () {
                 deleteTicket();
-            }, 3000);
+            }, deleteTicketDelay);
 
             // Add wins to players account
             player.money += 15;
             moneyWon = 15;
+
+            // Possible increases the stakes for when they loose...
+            increaseRisk();
 
             // Displays whether they won or lost
             displayWOrL(1);
@@ -374,14 +415,17 @@ function checkForWin(){
             savePlayer();
             showMoney();
         } else if (check3 != -1) {
-            // Wait 3 seconds before deleting ticket
+            // Wait 2 seconds before deleting ticket
             setTimeout(function () {
                 deleteTicket();
-            }, 3000);
+            }, deleteTicketDelay);
 
             // Add wins to players account
             player.money += 10;
             moneyWon = 10;
+
+            // Possible increases the stakes for when they loose...
+            increaseRisk();
             
             // Displays whether they won or lost
             displayWOrL(1);
@@ -390,14 +434,24 @@ function checkForWin(){
             savePlayer();
             showMoney();
         } else {
-            // SECTION TO PUT THE WON NOTHING -> Work in progress...
-            // Displays whether they won or lost
+            const lossAmount = baseLossAmount + stakes;
+            player.money -= lossAmount;
+            player.money_Lost += lossAmount;
+            // Stakes get reset so losses don't get too high
+            stakes = 0;
+
+            // Displays that they lost
+            moneyLost = lossAmount;
             displayWOrL(0);
 
-            // Wait 3 seconds before deleting ticket
+            // Save the data locally and show updated balance
+            savePlayer();
+            showMoney();
+
+            // Wait 2 seconds before deleting ticket
             setTimeout(function () {
                 deleteTicket();
-            }, 3000);
+            }, deleteTicketDelay);
         }
         // Reset the count of how many symbols are currently on the ticket
         clearNumOfSymbols();
@@ -406,9 +460,25 @@ function checkForWin(){
   
 }
 
+// Function that plays a 50/50 on whether or not the stakes go up when they win
+function increaseRisk(){
+    let luck = Math.floor(Math.random() * 2);
+    if (luck === 0){
+        // Player is safe and risk has not been increased
+        console.log("Player got lucky and their potential loss has NOT been increased.");
+        updateRiskDisplay("You Got Lucky... No further increase this time");
+    } else {
+        // Player is not so lucky and their potential loss has been increased
+        console.log("Player has bad luck and their potential loss has been increased.");
+        stakes += 5;
+        updateRiskDisplay("Oops... Next loss increased by $5");
+    }
+}
+
 // Deletes all the created images, hides the base ticket, and then displays the text on the table again
 function deleteTicket(){
-    
+    // Releases the Lock so another ticket can be bought
+    locked = false;
     for (let i = 0; i < 9; i++) {
         const symbol = document.getElementById("symbol-" + i);
         const cover = document.getElementById("symbol-" + i + "-cover");
@@ -436,7 +506,7 @@ function clearNumOfSymbols(){
 function displayWOrL(win){
     const title = document.getElementById("title");
     if(win === 0){
-        title.textContent = "You Lost...";
+        title.textContent = "You Lost $" + moneyLost;
         title.style.color = "Red";
     } else {
         title.textContent = "You Win $" + moneyWon;

@@ -43,7 +43,7 @@ function savePlayer() {
 }
 
 function resetPlayer(){
-     player.money=DEFAULT_PLAYER.money;
+    player.money=DEFAULT_PLAYER.money;
 }
 
 const player = loadPlayer();
