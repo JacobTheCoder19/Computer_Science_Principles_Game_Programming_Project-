@@ -170,6 +170,52 @@ h1 {
     display: none; 
 }
 
+.saloon-board {
+    position: relative;
+    flex: 0 1 92%;
+    width: 92%;
+    max-width: 1000px;
+}
+
+.saloon-background {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.saloon-symbol,
+.saloon-cover {
+    position: absolute;
+    top: 42%;
+    width: 23%;
+    height: 31%;
+}
+
+.saloon-symbol {
+    object-fit: contain;
+    padding: 2%;
+    box-sizing: border-box;
+}
+
+.saloon-cover {
+    cursor: pointer;
+}
+
+.saloon-cover-0,
+.saloon-symbol-0 {
+    left: 12%;
+}
+
+.saloon-cover-1,
+.saloon-symbol-1 {
+    left: 39%;
+}
+
+.saloon-cover-2,
+.saloon-symbol-2 {
+    left: 66%;
+}
+
 /*Styles for each symbol and its cover*/
 
 #symbol-0{

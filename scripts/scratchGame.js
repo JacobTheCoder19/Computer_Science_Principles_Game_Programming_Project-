@@ -13,6 +13,17 @@ function showMoney() {
     moneyBox.textContent = "$" + player.money;
 }
 
+function buyTicket(price) {
+    if (locked || player.money < price) {
+        return false;
+    }
+
+    player.money -= price;
+    savePlayer();
+    showMoney();
+    return true;
+}
+
 // When the page loads, it shows the player's saved money
 showMoney();
 
@@ -24,15 +35,14 @@ ticket.addEventListener("click", function () {
     if (locked === true) {
         title.textContent = "Finish Scratching Current Ticket Before Buying A New One!";
         title.style.color = "Blue";
-    } else {
+    } else if (buyTicket(5)) {
         loadTicket();
-        player.money -= 5;
-        savePlayer();
-        showMoney();
-        const title = document.getElementById("title");
         title.textContent = "Wild Rambling Gambling West - Scratch Offs";
         title.style.color = "White";
-        updateRiskDisplay("What You Could Loose...");
+        updateRiskDisplay("What You Could Lose...");
+    } else {
+        title.textContent = "You Need More Money To Buy This Ticket!";
+        title.style.color = "Red";
     }
 });
 
@@ -50,7 +60,7 @@ function updateRiskDisplay(status) {
     riskStatusBox.textContent = status;
 }
 
-updateRiskDisplay("What You Could Loose...");
+updateRiskDisplay("What You Could Lose...");
 
 function loadTicket() {
     // Enables Lock so other tickects can't be bought until this one is scratched off
@@ -313,7 +323,7 @@ function checkForWin(){
             // Displays whether they won or lost
             displayWOrL(1);
 
-            // Possible increases the stakes for when they loose...
+            // Possible increases the stakes for when they lose...
             increaseRisk();
 
             // Save the data locally and show updated balance
@@ -329,7 +339,7 @@ function checkForWin(){
             player.money += 65;
             moneyWon = 65;
 
-            // Possible increases the stakes for when they loose...
+            // Possible increases the stakes for when they lose...
             increaseRisk();
 
             // Displays whether they won or lost
@@ -348,7 +358,7 @@ function checkForWin(){
             player.money += 55;
             moneyWon = 55;
 
-            // Possible increases the stakes for when they loose...
+            // Possible increases the stakes for when they lose...
             increaseRisk();
 
             // Displays whether they won or lost
@@ -367,7 +377,7 @@ function checkForWin(){
             player.money += 45;
             moneyWon = 45;
 
-            // Possible increases the stakes for when they loose...
+            // Possible increases the stakes for when they lose...
             increaseRisk();
 
             // Displays whether they won or lost
@@ -386,7 +396,7 @@ function checkForWin(){
             player.money += 25;
             moneyWon = 25;
 
-            // Possible increases the stakes for when they loose...
+            // Possible increases the stakes for when they lose...
             increaseRisk();
 
             // Displays whether they won or lost
@@ -405,7 +415,7 @@ function checkForWin(){
             player.money += 15;
             moneyWon = 15;
 
-            // Possible increases the stakes for when they loose...
+            // Possible increases the stakes for when they lose...
             increaseRisk();
 
             // Displays whether they won or lost
@@ -424,7 +434,7 @@ function checkForWin(){
             player.money += 10;
             moneyWon = 10;
 
-            // Possible increases the stakes for when they loose...
+            // Possible increases the stakes for when they lose...
             increaseRisk();
             
             // Displays whether they won or lost
