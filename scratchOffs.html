@@ -103,9 +103,46 @@
             <img src="assets/ScratchOffAssets/ticket_background.png" alt="Gold Rush Bounty ticket" id="ticket-image">
             <div id="result"></div>
         </div>
-        <div id="risk-panel" aria-live="polite">
-            <h2 id="risk-status"></h2>
-            <p id="risk-amount"></p>
+        <div id="side-panel">
+            <div id="risk-panel" aria-live="polite">
+                <h2 id="risk-status"></h2>
+                <p id="risk-amount"></p>
+            </div>
+            <div id="payout-guide" aria-live="polite">
+                <h2>Prize Guide</h2>
+                <div id="gold-rush-payout-guide" class="payout-table" hidden>
+                    <h3>Gold Rush Bounty</h3>
+                    <div class="payout-symbols">
+                        <div class="payout-symbol-entry"><img class="payout-symbol" src="assets/ScratchOffAssets/symbol_cactus.png" alt="Cactus"><span>Cactus</span></div>
+                        <div class="payout-symbol-entry"><img class="payout-symbol" src="assets/ScratchOffAssets/symbol_hat.png" alt="Hat"><span>Hat</span></div>
+                        <div class="payout-symbol-entry"><img class="payout-symbol" src="assets/ScratchOffAssets/symbol_horseshoe.png" alt="Horseshoe"><span>Horseshoe</span></div>
+                        <div class="payout-symbol-entry"><img class="payout-symbol" src="assets/ScratchOffAssets/symbol_moneybag.png" alt="Money bag"><span>Money bag</span></div>
+                        <div class="payout-symbol-entry"><img class="payout-symbol" src="assets/ScratchOffAssets/symbol_nugget.png" alt="Nugget"><span>Nugget</span></div>
+                        <div class="payout-symbol-entry"><img class="payout-symbol" src="assets/ScratchOffAssets/symbol_star.png" alt="Star"><span>Star</span></div>
+                    </div>
+                    <table>
+                        <tr><th>Match</th><th>Reward</th></tr>
+                        <tr><td>3 of a kind</td><td>$10</td></tr>
+                        <tr><td>4 of a kind</td><td>$15</td></tr>
+                        <tr><td>5 of a kind</td><td>$25</td></tr>
+                        <tr><td>6 of a kind</td><td>$45</td></tr>
+                        <tr><td>7 of a kind</td><td>$55</td></tr>
+                        <tr><td>8 of a kind</td><td>$65</td></tr>
+                        <tr><td>9 of a kind</td><td>$100</td></tr>
+                    </table>
+                </div>
+                <div id="saloon-shots-payout-guide" class="payout-table" hidden>
+                    <h3>Saloon Shots</h3>
+                    <table>
+                        <tr><th>Symbol</th><th>Match</th><th>Reward</th></tr>
+                        <tr><td><img class="payout-symbol" src="assets/ScratchOffAssets/Saloon_Shots/saloon_symbol_milk.png" alt="Milk"> Milk</td><td>x3</td><td>$55</td></tr>
+                        <tr><td><img class="payout-symbol" src="assets/ScratchOffAssets/Saloon_Shots/saloon_symbol_coffee.png" alt="Coffee"> Coffee</td><td>x3</td><td>$100</td></tr>
+                        <tr><td><img class="payout-symbol" src="assets/ScratchOffAssets/Saloon_Shots/saloon_symbol_sarsaparilla.png" alt="Sarsaparilla"> Sarsaparilla</td><td>x3</td><td>$250</td></tr>
+                        <tr><td><img class="payout-symbol" src="assets/ScratchOffAssets/Saloon_Shots/saloon_symbol_beer.png" alt="Beer"> Beer</td><td>x3</td><td>$500</td></tr>
+                        <tr><td><img class="payout-symbol" src="assets/ScratchOffAssets/Saloon_Shots/saloon_symbol_whiskey.png" alt="Whiskey"> Whiskey</td><td>x3</td><td>$750</td></tr>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 

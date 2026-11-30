@@ -1,7 +1,8 @@
 // Starting money and values for the player's first game
 const DEFAULT_PLAYER = {
     money: 10,
-    money_Lost: 0
+    money_Lost: 0,
+    saloonShotsUnlocked: false
 };
 
 // Function that loads the player's values from local storage or if it's there first time, 
@@ -28,7 +29,7 @@ function loadPlayer(){
 }
 
 function savePlayer() {
-    if (player.money <= 0){
+    if (player.money < 0){
         resetPlayer();
         window.location.href="gettingkilled.html";
         
@@ -44,6 +45,8 @@ function savePlayer() {
 
 function resetPlayer(){
     player.money=DEFAULT_PLAYER.money;
+    player.money_Lost = DEFAULT_PLAYER.money_Lost;
+    player.saloonShotsUnlocked = DEFAULT_PLAYER.saloonShotsUnlocked;
 }
 
 const player = loadPlayer();

@@ -14,7 +14,7 @@ let locked = false;
 function showMoney() {
     moneyBox.textContent = "$" + player.money;
 
-    if (player.money >= 25) {
+    if (player.money >= 25 || player.saloonShotsUnlocked) {
         saloonShotsTicket.classList.remove("locked-ticket");
         saloonShotsTicket.classList.add("shop-item");
         saloonShotsTicket.setAttribute("aria-disabled", "false");
@@ -62,11 +62,25 @@ const ticketImage = document.getElementById("ticket-image");
 const table = document.getElementById("table");
 const riskAmountBox = document.getElementById("risk-amount");
 const riskStatusBox = document.getElementById("risk-status");
+const payoutGuide = document.getElementById("payout-guide");
+const goldRushPayoutGuide = document.getElementById("gold-rush-payout-guide");
+const saloonShotsPayoutGuide = document.getElementById("saloon-shots-payout-guide");
 const baseLossAmount = 10;
 
 function updateRiskDisplay(status) {
     riskAmountBox.textContent = "$" + (baseLossAmount + stakes);
     riskStatusBox.textContent = status;
+}
+
+function showPayoutGuide(ticketId) {
+    payoutGuide.hidden = false;
+    goldRushPayoutGuide.hidden = ticketId !== "gold-rush";
+    saloonShotsPayoutGuide.hidden = ticketId !== "saloon-shots";
+}
+
+function hidePayoutGuide() {
+    goldRushPayoutGuide.hidden = true;
+    saloonShotsPayoutGuide.hidden = true;
 }
 
 updateRiskDisplay("What You Could Lose...");
@@ -77,6 +91,7 @@ function loadTicket() {
     // Hides the hint and shows the ticket image
     hint.style.display = "none";
     ticketImage.style.display = "block";
+    showPayoutGuide("gold-rush");
 
     // Creates the symbols for the ticket
     // Make the <img>
@@ -312,6 +327,7 @@ function generateSymbol(box) {
 function checkForWin(){
     let deleteTicketDelay = 2500;
     if (boxesScratched === 9) {
+        hidePayoutGuide();
         let check3 = numOfSymbols.indexOf(3)
         let check4 = numOfSymbols.indexOf(4)
         let check5 = numOfSymbols.indexOf(5)
@@ -513,6 +529,7 @@ function deleteTicket(){
     // Remove Base Tickect
     hint.style.display = "block";
     ticketImage.style.display = "none";
+    hidePayoutGuide();
 }
 
 // Resets the numOfSymbols array so that each ticket starts with a fresh count of active symbols
