@@ -6,12 +6,13 @@ let saloonMoneyLost = 0;
 // Buying a ticket
 saloonShotsTicket.addEventListener("click", function () {
     const title = document.getElementById("title");
-
+    // Checks to make sure the player isn't currently scratching a ticket
     if (locked === true) {
         title.textContent = "Finish Scratching Current Ticket Before Buying A New One!";
         title.style.color = "Blue";
     } else if (player.money >= 25 || player.saloonShotsUnlocked) {
         if (buyTicket(25)) {
+            // If player has the ticket unlocked and has enough money, load ticket
             loadSaloonShotsTicket();
             title.textContent = "Wild Rambling Gambling West - Scratch Offs";
             title.style.color = "White";
@@ -26,7 +27,9 @@ saloonShotsTicket.addEventListener("click", function () {
     }
 });
 
+// Function that actually loads the ticket
 function loadSaloonShotsTicket() {
+    currentBaseLoss = 25;
     locked = true;
     clearSaloonNumOfSymbols();
     saloonBoxesScratched = 0;
@@ -92,6 +95,7 @@ function loadSaloonShotsTicket() {
     saloonBoard.append(ticketBox2Cover);
     table.append(saloonBoard);
 
+    // Checks to see if the ticket is being scratched
     ticketBox0Cover.addEventListener("click", function () {
         ticketBox0Cover.remove();
         saloonBoxesScratched++;
@@ -111,6 +115,7 @@ function loadSaloonShotsTicket() {
     });
 }
 
+// Function to generate the symbols for the ticket
 function generateSaloonSymbol(box) {
     const symbol = Math.floor(Math.random() * 5);
 
@@ -140,6 +145,8 @@ function generateSaloonSymbol(box) {
     saloonNumOfSymbols[symbol]++;
 }
 
+// Function to check and see if the player has fully scratched the ticket
+// and if they won or lost
 function checkForSaloonWin() {
     if (saloonBoxesScratched !== 3) return;
 
@@ -171,6 +178,7 @@ function checkForSaloonWin() {
         player.money_Lost += lossAmount;
         saloonMoneyLost = lossAmount;
         stakes = 0;
+        updateRiskDisplay("What You Could Lose...");
         displaySaloonWOrL(false);
     }
 
@@ -180,6 +188,7 @@ function checkForSaloonWin() {
     saloonBoxesScratched = 0;
 }
 
+// Function that deletes the ticket
 function deleteSaloonTicket() {
     locked = false;
 
@@ -190,6 +199,7 @@ function deleteSaloonTicket() {
     hidePayoutGuide();
 }
 
+// Function to clear the number of symbols
 function clearSaloonNumOfSymbols() {
     saloonNumOfSymbols[0] = 0;
     saloonNumOfSymbols[1] = 0;
@@ -198,6 +208,7 @@ function clearSaloonNumOfSymbols() {
     saloonNumOfSymbols[4] = 0;
 }
 
+// Function to display if the player won or not
 function displaySaloonWOrL(win) {
     const title = document.getElementById("title");
 

@@ -11,10 +11,14 @@ let moneyLost = 0;
 let stakes = 0;
 let locked = false;
 
+// Function that shows the player's money and unlocked tickets
 function showMoney() {
     moneyBox.textContent = "$" + player.money;
-
+    // Checks to see if Saloon Shots ticket was unlocked
     if (player.money >= 25 || player.saloonShotsUnlocked) {
+        // Saves the unlocked status
+        player.saloonShotsUnlocked = true;
+        savePlayer();
         saloonShotsTicket.classList.remove("locked-ticket");
         saloonShotsTicket.classList.add("shop-item");
         saloonShotsTicket.setAttribute("aria-disabled", "false");
@@ -22,6 +26,7 @@ function showMoney() {
     }
 }
 
+// This is the function that actually deducts the money from the player's account
 function buyTicket(price) {
     if (locked || player.money < price) {
         return false;
@@ -66,18 +71,21 @@ const payoutGuide = document.getElementById("payout-guide");
 const goldRushPayoutGuide = document.getElementById("gold-rush-payout-guide");
 const saloonShotsPayoutGuide = document.getElementById("saloon-shots-payout-guide");
 const baseLossAmount = 10;
+let currentBaseLoss = baseLossAmount;
 
+// Function that simply updates the risk display
 function updateRiskDisplay(status) {
-    riskAmountBox.textContent = "$" + (baseLossAmount + stakes);
+    riskAmountBox.textContent = "$" + (currentBaseLoss + stakes);
     riskStatusBox.textContent = status;
 }
-
+// Function to show the prize guide for each ticket
 function showPayoutGuide(ticketId) {
     payoutGuide.hidden = false;
     goldRushPayoutGuide.hidden = ticketId !== "gold-rush";
     saloonShotsPayoutGuide.hidden = ticketId !== "saloon-shots";
 }
 
+// Function to hide the prize guide details
 function hidePayoutGuide() {
     goldRushPayoutGuide.hidden = true;
     saloonShotsPayoutGuide.hidden = true;
@@ -85,7 +93,9 @@ function hidePayoutGuide() {
 
 updateRiskDisplay("What You Could Lose...");
 
+// Function to load the ticket
 function loadTicket() {
+    currentBaseLoss = baseLossAmount;
     // Enables Lock so other tickects can't be bought until this one is scratched off
     locked = true;
     // Hides the hint and shows the ticket image
@@ -474,6 +484,7 @@ function checkForWin(){
             player.money_Lost += lossAmount;
             // Stakes get reset so losses don't get too high
             stakes = 0;
+            updateRiskDisplay("What You Could Lose...");
 
             // Displays that they lost
             moneyLost = lossAmount;

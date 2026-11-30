@@ -241,10 +241,14 @@ h1 {
 
 /*The ticket image: sized by height so it always fits on the table*/
 #ticket-image {
-    height: 66vh;        
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 66vh;
     width: auto;
     /* Hidden by default, shown when a ticket is bought */
-    display: none; 
+    display: none;
+    transform: translate(-50%, -50%);
 }
 
 .saloon-board {
@@ -298,148 +302,75 @@ h1 {
 
 /*Styles for each symbol and its cover*/
 
-#symbol-0{
+#symbol-0, #symbol-1, #symbol-2,
+#symbol-3, #symbol-4, #symbol-5,
+#symbol-6, #symbol-7, #symbol-8,
+#symbol-0-cover, #symbol-1-cover, #symbol-2-cover,
+#symbol-3-cover, #symbol-4-cover, #symbol-5-cover,
+#symbol-6-cover, #symbol-7-cover, #symbol-8-cover {
     position: absolute;
-    left: 34.5%;   
-    top: 49.5%;     
-    width: 10.5%; 
-    height: 8%;
+    object-fit: contain;
+    box-sizing: border-box;
 }
 
-#symbol-0-cover{
-    position: absolute;
-    left: 34.7%;   
-    top: 48.3%;
-    width: 9.6%;
-    height: 11.2%;
+#symbol-0, #symbol-1, #symbol-2,
+#symbol-3, #symbol-4, #symbol-5,
+#symbol-6, #symbol-7, #symbol-8 {
+    width: 9.82vh;
+    height: 8.25vh;
+    pointer-events: none;
+    z-index: 1;
 }
 
-#symbol-1{
-    position: absolute;
-    left: 45%;   
-    top: 49.5%;     
-    width: 10.5%; 
-    height: 8%;
+#symbol-0-cover, #symbol-1-cover, #symbol-2-cover,
+#symbol-3-cover, #symbol-4-cover, #symbol-5-cover,
+#symbol-6-cover, #symbol-7-cover, #symbol-8-cover {
+    width: 9.82vh;
+    height: 8.25vh;
+    cursor: pointer;
+    z-index: 2;
 }
 
-#symbol-1-cover{
-    position: absolute;
-    left: 45.4%;   
-    top: 48.3%;
-    width: 9.6%;
-    height: 11.2%;
+#symbol-0, #symbol-0-cover,
+#symbol-3, #symbol-3-cover,
+#symbol-6, #symbol-6-cover {
+    left: calc(50% - 11.09vh);
 }
 
-#symbol-2{
-    position: absolute;
-    left: 55.5%;   
-    top: 49.5%;     
-    width: 10.5%; 
-    height: 8%;
+#symbol-1, #symbol-1-cover,
+#symbol-4, #symbol-4-cover,
+#symbol-7, #symbol-7-cover {
+    left: 50%;
 }
 
-#symbol-2-cover{
-    position: absolute;
-    left: 56.3%;   
-    top: 48.3%;
-    width: 9.6%;
-    height: 11.2%;
+#symbol-2, #symbol-2-cover,
+#symbol-5, #symbol-5-cover,
+#symbol-8, #symbol-8-cover {
+    left: calc(50% + 11.09vh);
 }
 
-#symbol-3{
-    position: absolute;
-    left: 34.5%;   
-    top: 62.5%;     
-    width: 10.5%; 
-    height: 8%;
+#symbol-0, #symbol-1, #symbol-2,
+#symbol-3, #symbol-4, #symbol-5,
+#symbol-6, #symbol-7, #symbol-8,
+#symbol-0-cover, #symbol-1-cover, #symbol-2-cover,
+#symbol-3-cover, #symbol-4-cover, #symbol-5-cover,
+#symbol-6-cover, #symbol-7-cover, #symbol-8-cover {
+    transform: translate(-50%, -50%);
 }
 
-#symbol-3-cover{
-    position: absolute;
-    left: 34.7%;   
-    top: 60.3%;
-    width: 9.6%;
-    height: 11.2%;
+#symbol-0, #symbol-1, #symbol-2,
+#symbol-0-cover, #symbol-1-cover, #symbol-2-cover {
+    top: calc(50% + 2.66vh);
 }
 
-#symbol-4{
-    position: absolute;
-    left: 45%;   
-    top: 62.5%;     
-    width: 10.5%; 
-    height: 8%;
+#symbol-3, #symbol-4, #symbol-5,
+#symbol-3-cover, #symbol-4-cover, #symbol-5-cover {
+    top: calc(50% + 11.96vh);
 }
 
-#symbol-4-cover{
-    position: absolute;
-    left: 45.5%;   
-    top: 60.3%;
-    width: 9.6%;
-    height: 11.2%;
-}
-
-#symbol-5{
-    position: absolute;
-    left: 55.5%;   
-    top: 62.5%;     
-    width: 10.5%; 
-    height: 8%;
-}
-
-#symbol-5-cover{
-    position: absolute;
-    left: 56.3%;   
-    top: 60.3%;
-    width: 9.6%;
-    height: 11.2%;
-}
-
-#symbol-6{
-    position: absolute;
-    left: 34.5%;   
-    top: 74.5%;     
-    width: 10.5%; 
-    height: 8%;
-}
-
-#symbol-6-cover{
-    position: absolute;
-    left: 34.7%;   
-    top: 72.3%;
-    width: 9.6%;
-    height: 11.2%;
-}
-
-#symbol-7{
-    position: absolute;
-    left: 45%;   
-    top: 74.2%;     
-    width: 10.5%; 
-    height: 8%;
-}
-
-#symbol-7-cover{
-    position: absolute;
-    left: 45.3%;   
-    top: 72.3%;
-    width: 9.6%;
-    height: 11.2%;
-}
-
-#symbol-8{
-    position: absolute;
-    left: 55.5%;   
-    top: 74.2%;     
-    width: 10.5%; 
-    height: 8%;
-}
-
-#symbol-8-cover{
-    position: absolute;
-    left: 56.3%;   
-    top: 72.3%;
-    width: 9.6%;
-    height: 11.2%;
+#symbol-6, #symbol-7, #symbol-8,
+#symbol-6-cover, #symbol-7-cover, #symbol-8-cover {
+    top: calc(50% + 21.65vh);
 }
 /* SLOTS GAME STYLE */
  * {
