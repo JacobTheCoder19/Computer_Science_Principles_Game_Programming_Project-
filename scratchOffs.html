@@ -12,23 +12,88 @@
     <h1 id="title">Wild Rambling Gambling West - Scratch Offs</h1>
 
     <div id="game">
-        <!-- Shop: the ticket list gets filled in by JavaScript -->
+        <!-- Shop: the first ticket is active; the remaining cards are placeholders -->
         <div id="shop">
             <div id="money"></div>
             <div class="shop-title">Scratch Offs</div>
             <div id="ticket-list">
-                <div id="ticket-list">
 
-                    <div class="shop-item">
-                        <img src="assets/ScratchOffAssets/ticket_background.png" alt="Gold Rush Bounty">
-                        <div>
-                            <div class="name">Gold Rush Bounty</div>
-                            <div class="price">$5</div>
-                            <div class="top">Top prize: $100</div>
-                        </div>
+
+                <!-- Ticket 1: Gold Rush Bounty -->
+                <div class="ticket-card shop-item" data-ticket-id="gold-rush">
+                    <img src="assets/ScratchOffAssets/ticket_background.png" alt="Gold Rush Bounty">
+                    <div>
+                        <div class="name">Gold Rush Bounty</div>
+                        <div class="price">$5</div>
+                        <div class="top">Top prize: $100</div>
                     </div>
-
                 </div>
+
+
+                <!-- Ticket 2 -->
+                <div id="saloon-shots-ticket" class="ticket-card locked-ticket" data-ticket-id="saloon-shots" aria-disabled="true">
+                    <div class="ticket-art">
+                        <img src="assets/ScratchOffAssets/Saloon_Shots/saloon_thumbnail.png" alt="Saloon Shots">
+                        <p id="saloon-shots-lock" class="ticket-lock">LOCKED</p>
+                    </div>
+                    <div><div class="name">Saloon Shots</div><div class="price">$25</div><div class="top">Top prize: $750</div></div>
+                </div>
+
+
+                <!-- Ticket 3 -->
+                <div class="ticket-card locked-ticket" data-ticket-id="ticket-3">
+                    <div class="ticket-art">
+                        <p class="ticket-lock">LOCKED</p>
+                    </div>
+                    <div><div class="name">Ticket 3</div><div class="price">$100</div><div class="top">Cash purchase</div></div>
+                </div>
+
+
+                <!-- Ticket 4 -->
+                <div class="ticket-card locked-ticket" data-ticket-id="ticket-4">
+                    <div class="ticket-art">
+                        <p class="ticket-lock">LOCKED</p>
+                    </div>
+                    <div><div class="name">Ticket 4</div><div class="price">$500</div><div class="top">Cash purchase</div></div>
+                </div>
+
+
+                <!-- Ticket 5 -->
+                <div class="ticket-card locked-ticket" data-ticket-id="ticket-5">
+                    <div class="ticket-art">
+                        <p class="ticket-lock">LOCKED</p>
+                    </div>
+                    <div><div class="name">Ticket 5</div><div class="price">$2,500</div><div class="top">Challenge unlock</div></div>
+                </div>
+
+
+                <!-- Ticket 6 -->
+                <div class="ticket-card locked-ticket" data-ticket-id="ticket-6">
+                    <div class="ticket-art">
+                        <p class="ticket-lock">LOCKED</p>
+                    </div>
+                    <div><div class="name">Ticket 6</div><div class="price">$10,000</div><div class="top">Challenge unlock</div></div>
+                </div>
+
+
+                <!-- Ticket 7 -->
+                <div class="ticket-card locked-ticket" data-ticket-id="ticket-7">
+                    <div class="ticket-art">
+                        <p class="ticket-lock">LOCKED</p>
+                    </div>
+                    <div><div class="name">Ticket 7</div><div class="price">$50,000</div><div class="top">Unlock method TBD</div></div>
+                </div>
+
+
+                <!-- Ticket 8 -->
+                <div class="ticket-card locked-ticket" data-ticket-id="ticket-8">
+                    <div class="ticket-art">
+                        <p class="ticket-lock">LOCKED</p>
+                    </div>
+                    <div><div class="name">Ticket 8</div><div class="price">$100,000</div><div class="top">Unlock method TBD</div></div>
+                </div>
+
+
             </div>
         </div>
 
@@ -38,10 +103,52 @@
             <img src="assets/ScratchOffAssets/ticket_background.png" alt="Gold Rush Bounty ticket" id="ticket-image">
             <div id="result"></div>
         </div>
+        <div id="side-panel">
+            <div id="risk-panel" aria-live="polite">
+                <h2 id="risk-status"></h2>
+                <p id="risk-amount"></p>
+            </div>
+            <div id="payout-guide" aria-live="polite">
+                <h2>Prize Guide</h2>
+                <div id="gold-rush-payout-guide" class="payout-table" hidden>
+                    <h3>Gold Rush Bounty</h3>
+                    <div class="payout-symbols">
+                        <div class="payout-symbol-entry"><img class="payout-symbol" src="assets/ScratchOffAssets/symbol_cactus.png" alt="Cactus"><span>Cactus</span></div>
+                        <div class="payout-symbol-entry"><img class="payout-symbol" src="assets/ScratchOffAssets/symbol_hat.png" alt="Hat"><span>Hat</span></div>
+                        <div class="payout-symbol-entry"><img class="payout-symbol" src="assets/ScratchOffAssets/symbol_horseshoe.png" alt="Horseshoe"><span>Horseshoe</span></div>
+                        <div class="payout-symbol-entry"><img class="payout-symbol" src="assets/ScratchOffAssets/symbol_moneybag.png" alt="Money bag"><span>Money bag</span></div>
+                        <div class="payout-symbol-entry"><img class="payout-symbol" src="assets/ScratchOffAssets/symbol_nugget.png" alt="Nugget"><span>Nugget</span></div>
+                        <div class="payout-symbol-entry"><img class="payout-symbol" src="assets/ScratchOffAssets/symbol_star.png" alt="Star"><span>Star</span></div>
+                    </div>
+                    <table>
+                        <tr><th>Match</th><th>Reward</th></tr>
+                        <tr><td>3 of a kind</td><td>$10</td></tr>
+                        <tr><td>4 of a kind</td><td>$15</td></tr>
+                        <tr><td>5 of a kind</td><td>$25</td></tr>
+                        <tr><td>6 of a kind</td><td>$45</td></tr>
+                        <tr><td>7 of a kind</td><td>$55</td></tr>
+                        <tr><td>8 of a kind</td><td>$65</td></tr>
+                        <tr><td>9 of a kind</td><td>$100</td></tr>
+                    </table>
+                </div>
+                <div id="saloon-shots-payout-guide" class="payout-table" hidden>
+                    <h3>Saloon Shots</h3>
+                    <table>
+                        <tr><th>Symbol</th><th>Match</th><th>Reward</th></tr>
+                        <tr><td><img class="payout-symbol" src="assets/ScratchOffAssets/Saloon_Shots/saloon_symbol_milk.png" alt="Milk"> Milk</td><td>x3</td><td>$55</td></tr>
+                        <tr><td><img class="payout-symbol" src="assets/ScratchOffAssets/Saloon_Shots/saloon_symbol_coffee.png" alt="Coffee"> Coffee</td><td>x3</td><td>$100</td></tr>
+                        <tr><td><img class="payout-symbol" src="assets/ScratchOffAssets/Saloon_Shots/saloon_symbol_sarsaparilla.png" alt="Sarsaparilla"> Sarsaparilla</td><td>x3</td><td>$250</td></tr>
+                        <tr><td><img class="payout-symbol" src="assets/ScratchOffAssets/Saloon_Shots/saloon_symbol_beer.png" alt="Beer"> Beer</td><td>x3</td><td>$500</td></tr>
+                        <tr><td><img class="payout-symbol" src="assets/ScratchOffAssets/Saloon_Shots/saloon_symbol_whiskey.png" alt="Whiskey"> Whiskey</td><td>x3</td><td>$750</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script src="scripts/playerValues.js"></script>
     <script src="scripts/scratchGame.js"></script>
+    <script src="scripts/saloonShots.js"></script>
 </body>
 
 </html>
