@@ -36,6 +36,65 @@ h1 {
 }
 
 
+/* Styles for the Map page! */
+
+/* Remove the browser's default white space around the page */
+body.map-page {
+    margin: 0;
+}
+
+
+/* The map image: fills the whole window */
+#map {
+    /* the menu's positions are measured from this box */
+    position: relative;
+    /* full window width */  
+    width: 100%;
+    /* full window height */
+    height: 100vh;
+    /* lets the text measure the map's width AND height (cqw / cqh) */
+    container-type: size;
+    background-image: url("../assets/cowboy_map_blank.png");
+    /* stretch the image to fill the box exactly */
+    background-size: 100% 100%;
+}
+
+/* The area inside the white frame of the orange box */
+#menu {
+    position: absolute;
+    left: 52.4%;
+    top: 70.8%;
+    width: 45.4%;
+    height: 26.6%;
+    display: flex;
+    /* stack the links top to bottom */
+    flex-direction: column;
+    /* center them vertically in the frame */
+    justify-content: center;
+    padding-left: 2%;
+    /* padding counts inside the width, so it doesn't overflow */
+    box-sizing: border-box;
+}
+
+/* Each menu option */
+#menu a {
+    font-family: "IM Fell English SC", "Georgia", serif;
+    color: #FFFFFF;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: min(2.2cqw, 3.9cqh);
+    white-space: nowrap;
+    line-height: 1.25;
+}
+
+/* When the mouse is over an option */
+#menu a:hover {
+    color: #A8E9F9;
+}
+/**/
+
+
 /* SCRATCH OFF GAME STYLES */
 /*
    % = a percentage of the parent element's size
@@ -491,7 +550,7 @@ h1 {
            MAIN BUTTONS
         ========================= */
 
-        button {
+        button, .button-link {
             background-color: #a83220;
             color: #f5d69b;
             border: 3px solid #e8b45c;
@@ -500,7 +559,14 @@ h1 {
             cursor: pointer;
         }
 
-        button:hover:not(:disabled) {
+        .button-link {
+            display: inline-block;
+            font-family: inherit;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        button:hover:not(:disabled), .button-link:hover {
             background-color: #7d2419;
         }
 

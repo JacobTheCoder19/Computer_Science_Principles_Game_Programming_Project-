@@ -1,54 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
-        <meta charset="UTF-8">
-        <title>Map</title>
-        <link rel="stylesheet" href="styles/style.css">
-    </head>
-    <body>
-<h1> Choose Your Vice </h1>
+<head>
+    <meta charset="UTF-8">
+    <title>Map</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap">
+    <link rel="stylesheet" href="styles/style.css">
+</head>
 
-<!--Menu Song/Button Click Noises-->
-<audio id="menu-music" src="audio/3dcountry.mp3" loop></audio>
-<audio id="click-sound" src="audio/buttonclick.mp3"></audio>
+<body class="map-page">
+    <!-- The whole map: the background image is set in CSS -->
+    <div id="map">
+        <nav id="menu">
+            <a href="scratchOffs.html">* Gas Station Scratch Offs</a>
+            <a href="slots.html">* Hit the Slots</a>
+            <a href="horses.html">* Bet on Horses</a>
+            <a href="index.html">* Return to Home</a>
+        </nav>
 
-<div class="main-container">
-    <img src="assets/johnwayne.png" alt="a rootin tootin cowboy" class="cowboy-image">
-
-<div class="menu-buttons">
-     <button onclick="playClick(); openMap()">Saloon</button>
-
-</div>
-</div>
-
-<script>
-// play button click sound effect
-
-function playClick(){
-    const clickSound = document.getElementById("click-sound")
-    clickSound.volume = 0.2 
-    clickSound.currentTime = 0; 
-    clickSound.play();
-    }
-
-function toggleMusic(){
-    const music = document.getElementById("menu-music");
-    const btn = document.getElementById("musicbutton");
-
-    if (music.paused) {
-        music.volume = 0.4; 
-        music.play();
-        btn.textContent = "Mute Music";
-    } else {
-        music.pause();
-        btn.textContent = "Play Music";
-    }
-}
-
-
-</script>
-
-
+    </div>
 </body>
+
 </html>
